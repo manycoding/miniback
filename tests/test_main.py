@@ -59,3 +59,17 @@ def test_rate_limiting():
             assert "Rate limit exceeded" in response.text
             return
     assert True  # passed without hitting limit in this test run
+
+def test_get_results():
+    # Trigger extraction first (demo mode)
+    file_content = b"%PDF-1.4 dummy test file for extraction"
+    files = {"file": ("test_get.pdf", file_content, "application/pdf")}
+    client.post("/extract", files=files)
+
+    # Verify we can retrieve
+    response = client.get("/results/test_get.pdf")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["document_id"] == "test_get.pdf"
+    assert data["status"] == "completed"
+    assert data["extracted_data"] is not None

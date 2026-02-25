@@ -4,3 +4,4 @@ python-multipart
 slowapi
 pytest          # for tests - included in demo
 httpx           # for async test client
+motor
