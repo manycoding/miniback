@@ -1,15 +1,14 @@
 FROM python:3.14-slim
 WORKDIR /app
 
-# requirements.txt lives in repo ROOT (not inside src/)
 COPY src/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy source code into src/ package (matches your repo layout)
+# Copy both source AND tests so pytest works inside the container
 COPY src/ ./src/
+COPY tests/ ./tests/
 
-# Important for FastAPI + src/ layout
 ENV PYTHONPATH=/app/src
 
-# Production best practice: run with uvicorn directly (no if __name__ needed)
+# Production CMD (unchanged)
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

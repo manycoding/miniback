@@ -19,5 +19,19 @@ services:
       - mongo_data:/data/db
     restart: unless-stopped
 
+  test:
+    build: .
+    depends_on:
+      - mongo
+    environment:
+      - MONGO_URI=mongodb://mongo:27017
+    command: >
+      sh -c "
+        echo '🚀 Running tests in Docker with real MongoDB...' && 
+        PYTHONPATH=src pytest tests/test_main.py -v --tb=short && 
+        echo '✅ All 5 tests passed in Docker!'
+      "
+    restart: "no"
+
 volumes:
   mongo_data:
